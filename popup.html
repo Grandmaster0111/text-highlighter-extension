@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        width: 200px;
+        margin: 0;
+        padding: 12px;
+        font-family: system-ui, sans-serif;
+        font-size: 13px;
+        color: #222;
+      }
+      h1 {
+        font-size: 13px;
+        margin: 0 0 8px;
+      }
+      .swatches {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .swatch {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid transparent;
+        cursor: pointer;
+        padding: 0;
+      }
+      .swatch.selected {
+        border-color: #333;
+      }
+      .hint {
+        color: #666;
+        margin-bottom: 12px;
+        line-height: 1.4;
+      }
+      button.action {
+        width: 100%;
+        padding: 6px 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background: #f5f5f5;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button.action:hover {
+        background: #ebebeb;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Highlight color</h1>
+    <div class="swatches" id="swatches"></div>
+    <div class="hint">
+      Select text, then right-click &rarr; "Highlight selection", or press
+      <strong>Ctrl+Shift+H</strong> (<strong>Cmd+Shift+H</strong> on Mac).
+      Click a highlight to remove it.
+    </div>
+    <button class="action" id="clear-all">Clear highlights on this page</button>
+    <script src="popup.js"></script>
+  </body>
+</html>

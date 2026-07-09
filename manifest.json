@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Text Highlighter",
+  "description": "Highlight selected text on any web page, via right-click or keyboard shortcut. Highlights persist across reloads.",
+  "version": "1.0.0",
+  "permissions": ["contextMenus", "storage", "activeTab"],
+  "action": {
+    "default_title": "Text Highlighter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "highlight-selection": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H",
+        "mac": "Command+Shift+H"
+      },
+      "description": "Highlight the current selection"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
